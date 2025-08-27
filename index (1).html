@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rayuan untuk Zahra</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to top, #87ceeb 0%, #e0f7fa 100%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* ======= BACKGROUND LANDSCAPE ======= */
+    .scene {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .hill {
+      position: absolute;
+      bottom: 0;
+      width: 200%;
+      height: 60%;
+      background: radial-gradient(circle at 50% 100%, #4caf50 40%, #2e7d32 100%);
+      border-radius: 50%;
+      left: -50%;
+    }
+
+    .tree {
+      position: absolute;
+      bottom: 30%;
+      left: 20%;
+      width: 120px;
+      height: 200px;
+    }
+
+    .trunk {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 30px;
+      height: 100px;
+      background: #5d4037;
+      transform: translateX(-50%);
+    }
+
+    .leaves {
+      position: absolute;
+      bottom: 70px;
+      left: 50%;
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle, #2e7d32, #1b5e20);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      animation: sway 3s ease-in-out infinite;
+    }
+
+    @keyframes sway {
+      0%,100% { transform: translateX(-50%) rotate(0deg); }
+      50% { transform: translateX(-50%) rotate(2deg); }
+    }
+
+    /* ======= SWING ======= */
+    .swing {
+      position: absolute;
+      top: 40px;
+      left: 50%;
+      width: 120px;
+      height: 20px;
+      background: #795548;
+      border-radius: 5px;
+      transform-origin: top center;
+      animation: swingAnim 3s ease-in-out infinite;
+    }
+
+    .rope {
+      position: absolute;
+      top: -100px;
+      width: 4px;
+      height: 120px;
+      background: #8d6e63;
+    }
+
+    .rope.left { left: 10px; }
+    .rope.right { right: 10px; }
+
+    @keyframes swingAnim {
+      0%,100% { transform: rotate(5deg); }
+      50% { transform: rotate(-5deg); }
+    }
+
+    /* ======= GRASS ======= */
+    .grass {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 100px;
+      background: #388e3c;
+      overflow: hidden;
+    }
+
+    .blade {
+      position: absolute;
+      bottom: 0;
+      width: 4px;
+      height: 40px;
+      background: #2e7d32;
+      border-radius: 2px;
+      animation: grassMove 2s infinite alternate;
+    }
+
+    @keyframes grassMove {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(10deg); }
+    }
+
+    /* ======= FLOWERS ======= */
+    .flower {
+      position: absolute;
+      bottom: 0;
+      width: 10px;
+      height: 10px;
+      background: pink;
+      border-radius: 50%;
+    }
+
+    /* ======= WIND EFFECT ======= */
+    .wind {
+      position: absolute;
+      top: 20%;
+      left: -200px;
+      width: 200px;
+      height: 40px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.5);
+      animation: windBlow 6s linear infinite;
+    }
+
+    @keyframes windBlow {
+      0% { left: -250px; opacity: 0; }
+      20% { opacity: 1; }
+      50% { left: 100%; opacity: 1; }
+      100% { left: 110%; opacity: 0; }
+    }
+
+    /* ======= MESSAGE BOX ======= */
+    #messageBox {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px 30px;
+      border-radius: 15px;
+      border: 3px solid #ff69b4;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      text-align: center;
+      font-size: 1.4em;
+      max-width: 600px;
+    }
+
+    #nextBtn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      background: #ff69b4;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    #nextBtn:hover {
+      background: #ff1493;
+      transform: scale(1.05);
+    }
+
+    .heart {
+      font-size: 120px;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); color: red; }
+      50% { transform: scale(1.2); color: hotpink; }
+      100% { transform: scale(1); color: red; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="hill"></div>
+    <div class="tree">
+      <div class="trunk"></div>
+      <div class="leaves"></div>
+      <div class="swing">
+        <div class="rope left"></div>
+        <div class="rope right"></div>
+      </div>
+    </div>
+    <div class="grass">
+      <!-- generate blades -->
+      <div class="blade" style="left:10%; animation-delay:0s"></div>
+      <div class="blade" style="left:20%; animation-delay:0.2s"></div>
+      <div class="blade" style="left:30%; animation-delay:0.4s"></div>
+      <div class="blade" style="left:40%; animation-delay:0.1s"></div>
+      <div class="blade" style="left:50%; animation-delay:0.3s"></div>
+      <div class="blade" style="left:60%; animation-delay:0.5s"></div>
+      <div class="blade" style="left:70%; animation-delay:0.2s"></div>
+      <div class="blade" style="left:80%; animation-delay:0.4s"></div>
+      <div class="blade" style="left:90%; animation-delay:0.6s"></div>
+    </div>
+    <!-- flowers -->
+    <div class="flower" style="left:25%; background:yellow;"></div>
+    <div class="flower" style="left:55%; background:red;"></div>
+    <div class="flower" style="left:75%; background:pink;"></div>
+    <!-- wind -->
+    <div class="wind"></div>
+  </div>
+
+  <div id="messageBox">
+    <div id="message">Tekan tombol "Mulai" untuk memulai ❤</div>
+    <button id="nextBtn">Mulai</button>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="orang-yang-sama.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const messages = [
+      "Hai",
+      "Aku gatau hari kemarin keknya kamu capek bangettt yaa",
+      "Tapii kamuu tetepp haruss cemangatttt🔥🔥🔥",
+      "Keep fighting 😤😤😤",
+      "Demi semua yang kamu perjuangin",
+      "Demi semua yang meragukan kamu",
+      "Dann...",
+      "Aku disinii",
+      "Look at mee",
+      "Aku ada disinii Zahraa",
+      "Aku disini untuk temenin kamuuu",
+      "Kalo kamu capek",
+      "Kalo kamuu lelahh",
+      "Kalo kamu lagi pengen sharing",
+      "Need a friend to Mabar, walau ngetrol gass ajahhh",
+      "Call mee",
+      "IM here",
+      "Tapi yang mau ku sampein adalah...",
+      "Semangatttt teyusss cayangggg🤗🤗🤗",
+      "Wopyuuuu🫶🫶🫶"
+    ];
+
+    let index = 0;
+    const messageDiv = document.getElementById("message");
+    const nextBtn = document.getElementById("nextBtn");
+    const bgMusic = document.getElementById("bgMusic");
+
+    function typeWriter(text, i, callback) {
+      if (i < text.length) {
+        messageDiv.innerHTML = text.substring(0, i+1);
+        setTimeout(() => typeWriter(text, i+1, callback), 50);
+      } else if (callback) {
+        setTimeout(callback, 500);
+      }
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (index === 0) {
+        bgMusic.play(); 
+        nextBtn.textContent = "Lanjutkan";
+      }
+      if (index < messages.length) {
+        typeWriter(messages[index], 0, () => {});
+        index++;
+      } else {
+        messageDiv.innerHTML = '<div class="heart">❤</div>';
+        nextBtn.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
